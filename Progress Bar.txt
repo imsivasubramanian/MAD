@@ -1,0 +1,47 @@
+Progress Bar
+
+package com.example.progressbarapp
+
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.os.Handler
+import android.widget.Button
+import android.widget.ProgressBar
+import android.widget.Toast
+
+class MainActivity : AppCompatActivity() {
+
+    lateinit var progressBar: ProgressBar
+    lateinit var startBtn: Button
+
+    var progressStatus = 0
+    val handler = Handler()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        progressBar = findViewById(R.id.progressBar)
+        startBtn = findViewById(R.id.startBtn)
+
+        startBtn.setOnClickListener {
+
+            Thread {
+                while (progressStatus < 100) {
+
+                    progressStatus += 10
+
+                    handler.post {
+                        progressBar.progress = progressStatus
+                    }
+
+                    Thread.sleep(500)
+                }
+
+                handler.post {
+                    Toast.makeText(this,"Task Completed",Toast.LENGTH_SHORT).show()
+                }
+            }.start()
+        }
+    }
+}

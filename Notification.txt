@@ -1,0 +1,131 @@
+Notification
+
+1. Status 
+package com.example.notificationapp
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.os.Build
+import android.os.Bundle
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.NotificationCompat
+
+class MainActivity : AppCompatActivity() {
+
+    lateinit var manager: NotificationManager
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val btnNotify = findViewById<Button>(R.id.notifyButton)
+
+        manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+
+        btnNotify.setOnClickListener {
+
+            val builder = NotificationCompat.Builder(this, "channel1")
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("Notification Title")
+                .setContentText("This is a Status Bar Notification")
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+
+                val channel = NotificationChannel(
+                    "channel1",
+                    "My Notification",
+                    NotificationManager.IMPORTANCE_HIGH
+                )
+
+                manager.createNotificationChannel(channel)
+            }
+
+            manager.notify(1, builder.build())
+        }
+    }
+}
+
+
+2. Create
+package com.example.practice
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.widget.Button
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+
+class MainActivity : AppCompatActivity() {
+
+    private val CHANNEL_ID = "my_channel"
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+
+                requestPermissions(
+                    arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                    1
+                )
+            }
+        }
+
+        createNotificationChannel()
+
+        val btn = findViewById<Button>(R.id.btnNotify)
+
+        btn.setOnClickListener {
+
+            val builder = NotificationCompat.Builder(this, CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("Hello Kavin")
+                .setContentText("This is your first notification!")
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+
+            val notificationManager = NotificationManagerCompat.from(this)
+            notificationManager.notify(1, builder.build())
+        }
+    }
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+
+            val name = "My Notification"
+            val descriptionText = "Notification Channel"
+            val importance = NotificationManager.IMPORTANCE_DEFAULT
+
+            val channel = NotificationChannel(CHANNEL_ID, name, importance)
+            channel.description = descriptionText
+
+            val notificationManager: NotificationManager =
+                getSystemService(NotificationManager::class.java)
+
+            notificationManager.createNotificationChannel(channel)
+        }
+    }
+}
+
+
+3. Toast
+
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        Toast.makeText(this, "Welcome!", Toast.LENGTH_SHORT).show()
+    }
+}

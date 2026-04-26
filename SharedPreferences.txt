@@ -1,0 +1,23 @@
+SharedPreferences
+
+sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE)
+
+// GET DATA
+val savedName = sharedPreferences.getString("name","Guest")
+txt.text = "Welcome, $savedName"
+
+btn.setOnClickListener {
+
+    val userName = name.text.toString()
+
+    // PUT DATA
+    val editor = sharedPreferences.edit()
+    editor.putString("name", userName)
+    editor.apply()
+
+    txt.text = "Welcome, $userName"
+
+    val intent = Intent(this, MainActivity2::class.java)
+    intent.putExtra("name", userName)
+    startActivity(intent)
+}

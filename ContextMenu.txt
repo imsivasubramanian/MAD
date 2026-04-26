@@ -1,0 +1,55 @@
+ContextMenu
+
+package com.example.contextmenu
+
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.ContextMenu
+import android.view.MenuItem
+import android.view.View
+import android.widget.TextView
+import android.widget.Toast
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var tvItem: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        tvItem = findViewById(R.id.tvItem)
+
+        // Register the TextView for context menu
+        registerForContextMenu(tvItem)
+    }
+
+    // Create context menu
+    override fun onCreateContextMenu(
+        menu: ContextMenu?,
+        v: View?,
+        menuInfo: ContextMenu.ContextMenuInfo?
+    ) {
+        super.onCreateContextMenu(menu, v, menuInfo)
+        menuInflater.inflate(R.menu.context_menu, menu)
+    }
+
+    // Handle context menu item clicks
+    override fun onContextItemSelected(item: MenuItem): Boolean {
+        return when(item.itemId) {
+            R.id.context_edit -> {
+                Toast.makeText(this, "Edit clicked", Toast.LENGTH_SHORT).show()
+                true
+            }
+            R.id.context_delete -> {
+                Toast.makeText(this, "Delete clicked", Toast.LENGTH_SHORT).show()
+                true
+            }
+            R.id.context_share -> {
+                Toast.makeText(this, "Share clicked", Toast.LENGTH_SHORT).show()
+                true
+            }
+            else -> super.onContextItemSelected(item)
+        }
+    }
+}

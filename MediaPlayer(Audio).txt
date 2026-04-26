@@ -1,0 +1,52 @@
+MediaPlayer(Audio)
+
+package com.example.audioplayer
+
+import android.media.MediaPlayer
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.widget.Button
+import android.widget.Toast
+
+class MainActivity : AppCompatActivity() {
+
+    lateinit var play: Button
+    lateinit var pause: Button
+    lateinit var stop: Button
+
+    lateinit var mediaPlayer: MediaPlayer
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        play = findViewById(R.id.playBtn)
+        pause = findViewById(R.id.pauseBtn)
+        stop = findViewById(R.id.stopBtn)
+
+        mediaPlayer = MediaPlayer.create(this, R.raw.song)
+
+        play.setOnClickListener {
+
+            mediaPlayer.start()
+            Toast.makeText(this,"Audio Playing",Toast.LENGTH_SHORT).show()
+        }
+
+        pause.setOnClickListener {
+
+            if(mediaPlayer.isPlaying){
+                mediaPlayer.pause()
+                Toast.makeText(this,"Audio Paused",Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        stop.setOnClickListener {
+
+            if(mediaPlayer.isPlaying){
+                mediaPlayer.stop()
+                mediaPlayer = MediaPlayer.create(this,R.raw.song)
+                Toast.makeText(this,"Audio Stopped",Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}

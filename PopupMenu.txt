@@ -1,0 +1,52 @@
+6rePopupMenu
+
+package com.example.popupmenu
+
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.MenuItem
+import android.view.View
+import android.widget.Button
+import android.widget.PopupMenu
+import android.widget.Toast
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var btnPopup: Button
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        btnPopup = findViewById(R.id.btnPopup)
+
+        btnPopup.setOnClickListener { view ->
+            showPopupMenu(view)
+        }
+    }
+
+    private fun showPopupMenu(view: View) {
+        val popup = PopupMenu(this, view)
+        popup.menuInflater.inflate(R.menu.popup_menu, popup.menu)
+
+        popup.setOnMenuItemClickListener { item: MenuItem ->
+            when (item.itemId) {
+                R.id.popup_edit -> {
+                    Toast.makeText(this, "Edit clicked", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.popup_delete -> {
+                    Toast.makeText(this, "Delete clicked", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.popup_share -> {
+                    Toast.makeText(this, "Share clicked", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                else -> false
+            }
+        }
+
+        popup.show()
+    }
+}

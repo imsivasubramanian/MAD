@@ -1,0 +1,42 @@
+OptionsMenu
+
+package com.example.menudemo
+
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import android.widget.Toast
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+    }
+
+    // Inflate menu
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.main_menu, menu)
+        return true
+    }
+
+    // Handle menu item clicks
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when(item.itemId) {
+            R.id.menu_settings -> {
+                Toast.makeText(this, "Settings clicked", Toast.LENGTH_SHORT).show()
+                true
+            }
+            R.id.menu_about -> {
+                Toast.makeText(this, "About clicked", Toast.LENGTH_SHORT).show()
+                true
+            }
+            R.id.menu_exit -> {
+                finish()  // closes activity
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+}

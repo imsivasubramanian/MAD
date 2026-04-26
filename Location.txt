@@ -1,0 +1,63 @@
+Location
+
+package com.example.restaurantfinder
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
+import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+
+class MainActivity : AppCompatActivity(), LocationListener {
+
+    lateinit var locationManager: LocationManager
+    lateinit var locationText: TextView
+    lateinit var getLocationBtn: Button
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        locationText = findViewById(R.id.locationText)
+        getLocationBtn = findViewById(R.id.getLocationBtn)
+
+        locationManager = getSystemService(LOCATION_SERVICE) as LocationManager
+
+        getLocationBtn.setOnClickListener {
+
+            if (ActivityCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
+                    1
+                )
+            } else {
+
+                locationManager.requestLocationUpdates(
+                    LocationManager.GPS_PROVIDER,
+                    5000,
+                    5f,
+                    this
+                )
+            }
+        }
+    }
+
+    override fun onLocationChanged(location: Location) {
+
+        val latitude = location.latitude
+        val longitude = location.longitude
+
+        locationText.text = "Latitude: $latitude\nLongitude: $longitude\n\nSearching nearby restaurants..."
+    }
+}

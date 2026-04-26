@@ -1,0 +1,50 @@
+VideoView
+
+package com.example.videolifecycle
+
+import android.net.Uri
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.widget.VideoView
+import android.widget.MediaController
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var videoView: VideoView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        videoView = findViewById(R.id.videoView)
+
+        val videoPath = "android.resource://" + packageName + "/" + R.raw.video
+        val uri = Uri.parse(videoPath)
+
+        val mediaController = MediaController(this)
+        mediaController.setAnchorView(videoView)
+
+        videoView.setMediaController(mediaController)
+        videoView.setVideoURI(uri)
+    }
+
+    // Start video when activity starts
+    override fun onStart() {
+        super.onStart()
+        videoView.start()
+    }
+
+    // Pause video when activity pauses
+    override fun onPause() {
+        super.onPause()
+        if(videoView.isPlaying){
+            videoView.pause()
+        }
+    }
+
+    // Stop video when activity stops
+    override fun onStop() {
+        super.onStop()
+        videoView.stopPlayback()
+    }
+}
